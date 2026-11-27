@@ -7,4 +7,4 @@ No CTF spoilers, no employer code. Every writeup is reproducible — code, Makef
 ## Writeups
 
 - [CWE-787: Out-of-bounds Write — Stack Buffer Overflow](cwe-787-out-of-bounds-write/README.md) — 64-byte stack buffer, `strcpy`, ASan, canary / PIE / NX, `snprintf` fix, class prevention.
-- CWE-416: Use-after-free — coming next, same layout.
+- [CWE-416: Use After Free](cwe-416-use-after-free/README.md) — session object freed then used, ASan heap-use-after-free, NULL-after-free fix, ownership discipline.

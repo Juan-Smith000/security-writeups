@@ -2,7 +2,7 @@
 
 A command-line tool copies a user-supplied name into a fixed 64-byte stack buffer without checking the length. An attacker can overwrite adjacent stack memory, including the saved return address. Compiled without mitigations this gives control-flow hijack, and with mitigations it still gives a reliable crash.
 
-All code here is my own, written for this lab. Nothing comes from an employer. Reproduce everything with `make` in this directory.
+All code here is my own, written for this lab. Reproduce everything with `make` in this directory.
 
 ## Background
 
