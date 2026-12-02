@@ -1,5 +1,3 @@
-[![CI](https://github.com/juan-s001/security-writeups/actions/workflows/ci.yml/badge.svg)](https://github.com/juan-s001/security-writeups/actions/workflows/ci.yml)
-
 # Security Writeups
 
 Small vulnerable C/C++ programs produced by me, analyzed the way I triage them: detect, triage, fix, and stop the class.
