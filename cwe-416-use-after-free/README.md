@@ -85,7 +85,7 @@ ASan reports all three sites you need: where the memory was allocated (line 14),
 
 ### 3. Static analysis — what a SAST rule looks for
 
-A SAST rule for this class tracks a pointer from allocation to free to use, and flags any use after the free on any path — including error paths. In production I triage this pattern the same way I triage CWE-787: reachability first (is the freed object reachable from untrusted input, or does untrusted input control what gets allocated next?), then attacker control (can the attacker get their data into the freed block?), then exploitability (what is in the freed object — a flag, a pointer, a vtable?). Do not use Coverity or Fortify output from work here; on your own code, `cppcheck` or `clang-tidy` will flag the use after free. The rule is simple to state, and that is why it is automatable.
+A SAST rule for this class tracks a pointer from allocation to free to use, and flags any use after the free on any path — including error paths. Triage this pattern the same way as CWE-787: reachability first (is the freed object reachable from untrusted input, or does untrusted input control what gets allocated next?), then attacker control (can the attacker get their data into the freed block?), then exploitability (what is in the freed object — a flag, a pointer, a vtable?). On your own code, `cppcheck` or `clang-tidy` will flag the use after free. The rule is simple to state, and that is why it is automatable.
 
 ## Impact and mitigations
 

@@ -1,6 +1,8 @@
+[![CI](https://github.com/juan-s001/security-writeups/actions/workflows/ci.yml/badge.svg)](https://github.com/juan-s001/security-writeups/actions/workflows/ci.yml)
+
 # Security Writeups
 
-Small vulnerable C/C++ programs produced by me, analyzed the way I do at work: detect, triage, fix, and stop the class.
+Small vulnerable C/C++ programs produced by me, analyzed the way I triage them: detect, triage, fix, and stop the class.
 
 No CTF spoilers, no employer code. Every writeup is reproducible — code, Makefile, and the real output are in the repo.
 

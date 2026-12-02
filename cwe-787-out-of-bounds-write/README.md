@@ -64,7 +64,7 @@ ASan reports the error type, the write size (81 bytes: 80 As plus the terminator
 
 ### 3. Static analysis — what a SAST rule looks for
 
-A SAST rule for this class looks for an unbounded copy (`strcpy`, `strcat`, `sprintf`, `gets`) whose source length is externally controlled, with no preceding bounds check on the destination size. In my production work I triage this pattern at scale, and the triage questions are always the same: is the source reachable from untrusted input, is there a check on the path, and what is next to the buffer? Do not use Coverity or Fortify output from work here; on your own code, `cppcheck` or `clang-tidy` will flag the unbounded copy. The rule is simple to state, and that is why it is automatable.
+A SAST rule for this class looks for an unbounded copy (`strcpy`, `strcat`, `sprintf`, `gets`) whose source length is externally controlled, with no preceding bounds check on the destination size. The triage questions are always the same: is the source reachable from untrusted input, is there a check on the path, and what is next to the buffer? On your own code, `cppcheck` or `clang-tidy` will flag the unbounded copy. The rule is simple to state, and that is why it is automatable.
 
 ## Impact and mitigations
 
@@ -122,14 +122,12 @@ Alternative: `strncpy(dst, src, sizeof(dst)-1); dst[sizeof(dst)-1] = '\0';`. It 
 
 ## Preventing the whole class
 
-This is the differentiator, and it matches my resume summary. Fixing one `strcpy` is remediation; stopping CWE-787 is:
+This is the differentiator. Fixing one `strcpy` is remediation; stopping CWE-787 is:
 
 - **Safer APIs and types by default.** `std::span`, `std::array`, `std::string`, bounds-checked access. Make the safe call the easy call, so the next engineer does not have to remember the rule.
 - **Hardening flags by default.** Stack protector, PIE, NX, `_FORTIFY_SOURCE=2`, and RELRO in the standard build. They do not fix bugs, but they turn RCE into a crash while the fix ships.
 - **A CI check that would have caught this before merge.** A SAST rule for unbounded copies, plus an ASan run in the test pipeline on parser and input-handling code, with a failing gate on any new `strcpy` / `sprintf` / `gets`. The gate is what stops the bug coming back next month.
 - **A coding rule for reviewers.** Every copy takes a destination size. Every length from input is validated before allocation and before the copy. If a reviewer cannot answer "where does the length come from, and what is the destination size?" the change does not merge.
-
-Write this from general experience, and keep it generic — no employer process specifics.
 
 ## References
 
