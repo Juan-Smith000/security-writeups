@@ -91,7 +91,7 @@ Check the protections with `checksec` (or `readelf -h -l -s` if `checksec` is no
 
 **ASLR + PIE:** code and stack addresses are randomised per run, so a hardcoded return address is wrong. It does not stop the overflow, and with an information leak the attacker recalculates the address and the exploit works again.
 
-Showing the crash and the overwritten return address in gdb is enough for a defensive writeup — you do not need a working exploit. Use the earlier 32-byte lab for the gdb trace if you want it: at 48 bytes the saved RIP is fully controlled (`0x4141414141414141`).
+Showing the crash and the overwritten return address in gdb is enough for a defensive writeup — you do not need a working exploit. At 48 bytes the saved RIP is fully controlled (`0x4141414141414141`).
 
 ## The fix
 
