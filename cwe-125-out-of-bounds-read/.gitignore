@@ -1,0 +1,5 @@
+vulnerable
+vulnerable_asan
+fixed
+fixed_asan
+*.o
